@@ -14,5 +14,15 @@ resource "azurerm_dev_test_global_vm_shutdown_schedule" "dev_test_global_vm_shut
     time_in_minutes = each.value.notification_settings.time_in_minutes
     webhook_url     = each.value.notification_settings.webhook_url
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
